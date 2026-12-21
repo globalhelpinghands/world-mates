@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WORLD MATES | Member Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f2f6f7;color:#193444;line-height:1.6}
@@ -26,11 +27,25 @@ main{max-width:1050px;margin:35px auto;padding:0 18px}
 .symbol{font-size:30px;margin-bottom:10px}
 .status{background:#e8f7f3;color:#087f78;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold;display:inline-block;margin-top:10px}
 .notice{background:#fff5df;border:1px solid #f0e0bd;color:#785b22;border-radius:9px;padding:16px;font-size:13px;margin-top:20px}
+.verify-card{border:2px solid #dceee9}
+.verify-card button{background:#087f78;color:white;border:0;padding:13px 20px;border-radius:7px;font-size:14px;font-weight:bold;cursor:pointer;margin-top:18px}
+.verify-card button:disabled{opacity:.6;cursor:not-allowed}
+#verificationMessage{display:none;padding:14px;border-radius:8px;margin-top:15px;font-size:14px;overflow-wrap:anywhere}
+.success{display:block!important;background:#eaf8f4;color:#075b52}
+.error{display:block!important;background:#fff0ef;color:#a12b25}
+.pending{background:#fff5df;color:#785b22}
+.verified{background:#e5f7e9;color:#216b35}
+.rejected{background:#fff0ef;color:#a12b25}
 footer{text-align:center;color:#71818a;padding:30px;font-size:13px}
 [hidden]{display:none!important}
-@media(max-width:600px){header{padding:15px 5%}.welcome{padding:24px}.welcome h1{font-size:25px}}
+@media(max-width:600px){
+header{padding:15px 5%}
+.welcome{padding:24px}
+.welcome h1{font-size:25px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -50,20 +65,21 @@ footer{text-align:center;color:#71818a;padding:30px;font-size:13px}
 </section>
 
 <section class="grid">
+
 <div class="card">
 <div class="symbol">👤</div>
 <h2>Your Profile</h2>
-<p><strong>Email:</strong> <span id="memberEmail">Loading...</span></p>
-<p><strong>Name:</strong> <span id="profileName">Loading...</span></p>
-<p><strong>Citizenship:</strong> <span id="nationality">Loading...</span></p>
-<p><strong>Destination:</strong> <span id="destination">Loading...</span></p>
-<p><strong>Status:</strong> <span id="stayType">Loading...</span></p>
+<p><strong>Email:</strong> <span id="memberEmail"></span></p>
+<p><strong>Name:</strong> <span id="profileName"></span></p>
+<p><strong>Citizenship:</strong> <span id="nationality"></span></p>
+<p><strong>Destination:</strong> <span id="destination"></span></p>
+<p><strong>Status:</strong> <span id="stayType"></span></p>
 </div>
 
 <div class="card">
 <div class="symbol">🌍</div>
 <h2>Your Community</h2>
-<p>Your nationality community will appear here when membership verification is implemented.</p>
+<p>Your nationality community will become available after citizenship verification and community access are implemented.</p>
 <span class="status">COMING SOON</span>
 </div>
 
@@ -88,17 +104,32 @@ footer{text-align:center;color:#71818a;padding:30px;font-size:13px}
 <span class="status">COMING SOON</span>
 </div>
 
-<div class="card">
-<div class="symbol">🛡️</div>
-<h2>Membership Verification</h2>
-<p>Citizenship verification is required before access to private nationality communities is granted.</p>
-<span class="status">NOT YET ACTIVE</span>
-</div>
 </section>
 
+<section class="card verify-card">
+<div class="symbol">🛡️</div>
+<h2>Citizenship Verification</h2>
+
+<p>WORLD MATES membership is designed for citizens of their respective countries.</p>
+
+<p><strong>Your declared citizenship:</strong>
+<span id="verifyNationality">Loading...</span></p>
+
+<p><strong>Verification status:</strong>
+<span id="verificationStatus" class="status">CHECKING...</span></p>
+
+<div id="verificationDetails" style="margin-top:12px;font-size:14px;color:#647780"></div>
+
+<button id="verifyButton" type="button" hidden>
+SUBMIT VERIFICATION REQUEST
+</button>
+
+<div id="verificationMessage" role="status" aria-live="polite"></div>
+
 <div class="notice">
-<strong>Important:</strong> Your account is authenticated, but citizenship has not yet been independently verified. Private community access will only open after verification and security features are implemented.
+<strong>Important:</strong> Submitting a request does not automatically verify citizenship. Your application must be reviewed and approved before private nationality communities become available. Do not upload passports or identity documents through this page.
 </div>
+</section>
 
 </main>
 
@@ -108,81 +139,204 @@ footer{text-align:center;color:#71818a;padding:30px;font-size:13px}
 </footer>
 
 <script>
-const SUPABASE_URL = "https://bygcbsookfbvabvqxzve.supabase.co";
-const SUPABASE_KEY = "sb_publishable_xXbXLQTz31PqEjXQz-P1pQ_i-2-RYSZ";
+const SUPABASE_URL =
+"https://bygcbsookfbvabvqxzve.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_xXbXLQTz31PqEjXQz-P1pQ_i-2-RYSZ";
 
 const client = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+SUPABASE_URL,
+SUPABASE_KEY
 );
 
-async function loadDashboard() {
-  const loading = document.getElementById("loading");
-  const app = document.getElementById("app");
+const loading = document.getElementById("loading");
+const app = document.getElementById("app");
+const message = document.getElementById("verificationMessage");
+const verifyButton = document.getElementById("verifyButton");
 
-  try {
-    const {data: sessionData, error: sessionError} =
-      await client.auth.getSession();
+let currentUser = null;
+let memberProfile = null;
 
-    if (sessionError || !sessionData.session) {
-      window.location.replace("login.html");
-      return;
-    }
-
-    const user = sessionData.session.user;
-
-    document.getElementById("memberEmail").textContent = user.email || "";
-    
-    const {data: profile, error: profileError} = await client
-      .from("profiles")
-      .select("full_name,nationality,destination_country,stay_type")
-      .eq("id", user.id)
-      .maybeSingle();
-
-    if (profileError) throw profileError;
-
-    if (profile) {
-      document.getElementById("memberName").textContent =
-        profile.full_name;
-      document.getElementById("profileName").textContent =
-        profile.full_name;
-      document.getElementById("nationality").textContent =
-        profile.nationality;
-      document.getElementById("destination").textContent =
-        profile.destination_country;
-      document.getElementById("stayType").textContent =
-        profile.stay_type;
-    } else {
-      document.getElementById("memberName").textContent =
-        user.user_metadata?.full_name || "Member";
-      document.getElementById("profileName").textContent =
-        "Profile not found";
-    }
-
-    loading.hidden = true;
-    app.hidden = false;
-
-  } catch (error) {
-    loading.textContent =
-      "Unable to load your profile. Please try signing in again.";
-    console.error(error);
-  }
+function showMessage(text, type) {
+message.style.display = "block";
+message.className = type;
+message.textContent = text;
 }
 
-document.getElementById("logoutButton").addEventListener("click", async function() {
-  this.disabled = true;
-  this.textContent = "Signing out...";
+function showVerification(status, details) {
+const statusElement = document.getElementById("verificationStatus");
 
-  const {error} = await client.auth.signOut();
+statusElement.className = "status";
 
-  if (error) {
-    alert("Sign out failed. Please try again.");
-    this.disabled = false;
-    this.textContent = "Sign Out";
-    return;
-  }
+if (status === "pending") {
+statusElement.classList.add("pending");
+statusElement.textContent = "PENDING";
+verifyButton.hidden = true;
+document.getElementById("verificationDetails").textContent =
+"Your request is waiting for administrator review.";
 
-  window.location.replace("login.html");
+} else if (status === "verified") {
+statusElement.classList.add("verified");
+statusElement.textContent = "VERIFIED";
+verifyButton.hidden = true;
+document.getElementById("verificationDetails").textContent =
+"Your citizenship verification has been approved.";
+
+} else if (status === "rejected") {
+statusElement.classList.add("rejected");
+statusElement.textContent = "REJECTED";
+verifyButton.hidden = false;
+verifyButton.textContent = "SUBMIT A NEW REQUEST";
+document.getElementById("verificationDetails").textContent =
+"Your previous request was rejected. Contact the administrator before submitting a new application.";
+
+} else {
+statusElement.textContent = "NOT SUBMITTED";
+verifyButton.hidden = false;
+verifyButton.textContent = "SUBMIT VERIFICATION REQUEST";
+document.getElementById("verificationDetails").textContent =
+"You have not submitted a citizenship verification request yet.";
+}
+}
+
+async function loadVerification() {
+const { data, error } = await client
+.from("citizenship_verification_requests")
+.select("status,submitted_at")
+.eq("user_id", currentUser.id)
+.order("submitted_at", { ascending: false })
+.limit(1)
+.maybeSingle();
+
+if (error) {
+throw error;
+}
+
+showVerification(data ? data.status : null);
+}
+
+async function loadDashboard() {
+try {
+const { data: sessionData, error: sessionError } =
+await client.auth.getSession();
+
+if (sessionError) throw sessionError;
+
+if (!sessionData.session) {
+window.location.replace("login.html");
+return;
+}
+
+currentUser = sessionData.session.user;
+
+const { data: profile, error: profileError } = await client
+.from("profiles")
+.select("full_name,nationality,destination_country,stay_type")
+.eq("id", currentUser.id)
+.maybeSingle();
+
+if (profileError) throw profileError;
+
+if (!profile) {
+throw new Error("Your member profile could not be found.");
+}
+
+memberProfile = profile;
+
+document.getElementById("memberName").textContent =
+profile.full_name;
+
+document.getElementById("profileName").textContent =
+profile.full_name;
+
+document.getElementById("memberEmail").textContent =
+currentUser.email || "";
+
+document.getElementById("nationality").textContent =
+profile.nationality;
+
+document.getElementById("destination").textContent =
+profile.destination_country;
+
+document.getElementById("stayType").textContent =
+profile.stay_type;
+
+document.getElementById("verifyNationality").textContent =
+profile.nationality;
+
+await loadVerification();
+
+loading.hidden = true;
+app.hidden = false;
+
+} catch (error) {
+loading.textContent =
+"Unable to load your account: " + error.message;
+}
+}
+
+verifyButton.addEventListener("click", async function() {
+
+if (!currentUser || !memberProfile) {
+showMessage("Please sign in again.", "error");
+return;
+}
+
+verifyButton.disabled = true;
+verifyButton.textContent = "SUBMITTING...";
+
+message.style.display = "none";
+
+try {
+
+const { error } = await client
+.from("citizenship_verification_requests")
+.insert({
+user_id: currentUser.id,
+nationality: memberProfile.nationality
+});
+
+if (error) throw error;
+
+showMessage(
+"Your citizenship verification request has been submitted successfully. It is now waiting for administrator review.",
+"success"
+);
+
+await loadVerification();
+
+} catch (error) {
+
+showMessage(
+"Request could not be submitted: " + error.message,
+"error"
+);
+
+} finally {
+
+verifyButton.disabled = false;
+
+}
+});
+
+document.getElementById("logoutButton")
+.addEventListener("click", async function() {
+
+this.disabled = true;
+this.textContent = "Signing out...";
+
+const { error } = await client.auth.signOut();
+
+if (error) {
+alert("Sign out failed. Please try again.");
+this.disabled = false;
+this.textContent = "Sign Out";
+return;
+}
+
+window.location.replace("login.html");
+
 });
 
 loadDashboard();
