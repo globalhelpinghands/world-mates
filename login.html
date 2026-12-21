@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Member Login | WORLD MATES</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#eef5f5;color:#173344;min-height:100vh;display:flex;flex-direction:column}
+header{background:#092d43;color:white;padding:20px 7%;font-size:24px;font-weight:bold}
+header span{color:#48d2b5}
+main{flex:1;display:grid;place-items:center;padding:35px 18px}
+.login-card{width:100%;max-width:440px;background:white;padding:38px;border-radius:14px;box-shadow:0 8px 30px #092d4312}
+.logo{text-align:center;font-size:42px;margin-bottom:12px}
+h1{text-align:center;color:#092f46;font-size:29px}
+.subtitle{text-align:center;color:#657783;margin:8px 0 25px}
+label{display:block;font-weight:bold;margin:17px 0 7px}
+input{width:100%;padding:14px;border:1px solid #d4e0e4;border-radius:7px;font-size:15px}
+input:focus{outline:2px solid #48cbb2;border-color:#48cbb2}
+button{width:100%;background:#087f78;color:white;border:0;border-radius:7px;padding:15px;font-size:16px;font-weight:bold;margin-top:23px;cursor:pointer}
+button:hover{background:#075f5a}
+.links{text-align:center;margin-top:22px;font-size:14px}
+.links a{color:#087f78;text-decoration:none;font-weight:bold}
+.notice{background:#eef8f5;padding:14px;border-radius:8px;margin-top:22px;font-size:12px;color:#45645e}
+#message{display:none;margin-top:18px;padding:13px;border-radius:7px;background:#eaf8f4;color:#075b52;font-size:14px}
+footer{text-align:center;background:#061e30;color:#c1d0d7;padding:20px;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>🌍 WORLD <span>MATES</span></header>
+
+<main>
+<div class="login-card">
+<div class="logo">🌍</div>
+<h1>Welcome Back</h1>
+<p class="subtitle">Sign in to your WORLD MATES account</p>
+
+<form id="loginForm">
+<label for="email">Email Address</label>
+<input id="email" type="email" placeholder="Enter your email address" required>
+
+<label for="password">Password</label>
+<input id="password" type="password" placeholder="Enter your password" required>
+
+<button type="submit">Sign In</button>
+</form>
+
+<div id="message"></div>
+
+<div class="links">
+<p>New to WORLD MATES? <a href="register.html">Create an account</a></p>
+<p style="margin-top:12px"><a href="index.html">← Back to Homepage</a></p>
+</div>
+
+<div class="notice">
+<strong>Account security:</strong> Member login is not active yet. This is a demonstration page. No passwords or account details are stored or transmitted. Secure authentication will be implemented before membership opens.
+</div>
+</div>
+</main>
+
+<footer>© 2026 WORLD MATES. One world. Your people. Wherever you go.</footer>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit",function(event){
+event.preventDefault();
+const message=document.getElementById("message");
+message.style.display="block";
+message.textContent="Member login is not active yet. Secure account access will be available when the membership system is launched.";
+});
+</script>
+
+</body>
+</html>
