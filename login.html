@@ -5,49 +5,57 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Member Login | WORLD MATES</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#eef5f5;color:#173344;min-height:100vh;display:flex;flex-direction:column}
 header{background:#092d43;color:white;padding:20px 7%;font-size:24px;font-weight:bold}
 header span{color:#48d2b5}
-main{flex:1;display:grid;place-items:center;padding:35px 18px}
+main{flex:1;display:grid;place-items:center;padding:30px 18px}
 .login-card{width:100%;max-width:440px;background:white;padding:38px;border-radius:14px;box-shadow:0 8px 30px #092d4312}
 .logo{text-align:center;font-size:42px;margin-bottom:12px}
 h1{text-align:center;color:#092f46;font-size:29px}
 .subtitle{text-align:center;color:#657783;margin:8px 0 25px}
 label{display:block;font-weight:bold;margin:17px 0 7px}
 input{width:100%;padding:14px;border:1px solid #d4e0e4;border-radius:7px;font-size:15px}
-input:focus{outline:2px solid #48cbb2;border-color:#48cbb2}
 button{width:100%;background:#087f78;color:white;border:0;border-radius:7px;padding:15px;font-size:16px;font-weight:bold;margin-top:23px;cursor:pointer}
-button:hover{background:#075f5a}
+button:disabled{opacity:.6;cursor:not-allowed}
 .links{text-align:center;margin-top:22px;font-size:14px}
 .links a{color:#087f78;text-decoration:none;font-weight:bold}
+#message{display:none;margin-top:18px;padding:13px;border-radius:7px;font-size:14px;overflow-wrap:anywhere}
+.success{display:block!important;background:#eaf8f4;color:#075b52}
+.error{display:block!important;background:#fff0ef;color:#a12b25}
 .notice{background:#eef8f5;padding:14px;border-radius:8px;margin-top:22px;font-size:12px;color:#45645e}
-#message{display:none;margin-top:18px;padding:13px;border-radius:7px;background:#eaf8f4;color:#075b52;font-size:14px}
 footer{text-align:center;background:#061e30;color:#c1d0d7;padding:20px;font-size:13px}
 </style>
 </head>
+
 <body>
 
 <header>🌍 WORLD <span>MATES</span></header>
 
 <main>
 <div class="login-card">
+
 <div class="logo">🌍</div>
 <h1>Welcome Back</h1>
 <p class="subtitle">Sign in to your WORLD MATES account</p>
 
 <form id="loginForm">
+
 <label for="email">Email Address</label>
-<input id="email" type="email" placeholder="Enter your email address" required>
+<input id="email" type="email" placeholder="Enter your email address" autocomplete="email" required>
 
 <label for="password">Password</label>
-<input id="password" type="password" placeholder="Enter your password" required>
+<input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
 
-<button type="submit">Sign In</button>
+<button type="submit" id="loginButton">SIGN IN</button>
+
 </form>
 
-<div id="message"></div>
+<div id="message" role="status" aria-live="polite"></div>
 
 <div class="links">
 <p>New to WORLD MATES? <a href="register.html">Create an account</a></p>
@@ -55,19 +63,76 @@ footer{text-align:center;background:#061e30;color:#c1d0d7;padding:20px;font-size
 </div>
 
 <div class="notice">
-<strong>Account security:</strong> Member login is not active yet. This is a demonstration page. No passwords or account details are stored or transmitted. Secure authentication will be implemented before membership opens.
+<strong>Account security:</strong>
+Your login is handled by Supabase authentication. Never share your password with anyone.
 </div>
+
 </div>
 </main>
 
-<footer>© 2026 WORLD MATES. One world. Your people. Wherever you go.</footer>
+<footer>© 2026 WORLD MATES. All rights reserved.</footer>
 
 <script>
-document.getElementById("loginForm").addEventListener("submit",function(event){
-event.preventDefault();
-const message=document.getElementById("message");
-message.style.display="block";
-message.textContent="Member login is not active yet. Secure account access will be available when the membership system is launched.";
+const SUPABASE_URL = "https://bygcbsookfbvabvqxzve.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_xXbXLQTz31PqEjXQz-P1pQ_i-2-RYSZ";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
+const button = document.getElementById("loginButton");
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  button.disabled = true;
+  button.textContent = "SIGNING IN...";
+
+  message.className = "";
+  message.style.display = "block";
+  message.textContent = "Checking your account...";
+
+  try {
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+    if (error) throw error;
+
+    if (!data.session) {
+      throw new Error("No active login session was created. Please try again.");
+    }
+
+    message.className = "success";
+    message.textContent = "Login successful! Opening your dashboard...";
+
+    setTimeout(function() {
+      window.location.href = "dashboard.html";
+    }, 1000);
+
+  } catch (error) {
+    message.className = "error";
+
+    if (error.message.toLowerCase().includes("email not confirmed")) {
+      message.textContent =
+        "Please confirm your email address using the link sent to your inbox before signing in.";
+    } else {
+      message.textContent =
+        "Login failed: " + error.message;
+    }
+
+    button.disabled = false;
+    button.textContent = "SIGN IN";
+  }
 });
 </script>
 
