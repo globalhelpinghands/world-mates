@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Member Dashboard | WORLD MATES</title>
+<meta name="description" content="Explore your WORLD MATES community, connections, events and updates.">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f2f6f7;color:#193444;line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{background:#092d43;color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:#48d2b5}
+.top-links{display:flex;gap:22px;align-items:center;font-size:14px;font-weight:bold}
+.top-links a:hover{color:#48d2b5}
+.preview{background:#fff3d7;color:#74551c;text-align:center;padding:10px;font-size:13px;font-weight:bold}
+.layout{max-width:1250px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:245px minmax(0,1fr) 260px;gap:22px}
+.panel{background:white;border:1px solid #e3ebee;border-radius:12px;padding:22px;margin-bottom:20px;box-shadow:0 3px 12px #092d4308}
+.profile{text-align:center}
+.avatar{width:75px;height:75px;border-radius:50%;background:#dff7f1;color:#087f78;display:grid;place-items:center;font-size:32px;margin:0 auto 12px}
+.profile h2{font-size:19px;color:#092f46}
+.profile p{font-size:13px;color:#71818a}
+.status{display:inline-block;background:#fff0d4;color:#815d17;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:bold;margin-top:12px}
+.menu{list-style:none;margin-top:20px}
+.menu li{margin:7px 0}
+.menu a{display:block;padding:10px 12px;border-radius:7px;color:#46616e;font-weight:bold;font-size:14px}
+.menu a:hover,.menu a.active{background:#e8f7f3;color:#087f78}
+.main-title{margin:0 0 18px}
+.main-title h1{font-size:29px;color:#092f46}
+.main-title p{color:#71818a;font-size:14px}
+.welcome{background:linear-gradient(120deg,#087b77,#092f46);color:white;padding:30px;border-radius:13px;margin-bottom:22px}
+.welcome .eyebrow{font-size:12px;color:#85e5d3;text-transform:uppercase;letter-spacing:2px;font-weight:bold}
+.welcome h2{font-size:28px;margin:8px 0}
+.welcome p{color:#e0eeee;font-size:14px;max-width:550px}
+.welcome a{display:inline-block;background:#48d2b5;color:#092d43;padding:10px 17px;border-radius:6px;font-weight:bold;font-size:13px;margin-top:17px}
+.section-title{font-size:19px;color:#092f46;margin-bottom:15px}
+.country-box{background:#f0f8f7;border:1px solid #dceee9;border-radius:9px;padding:18px;margin-bottom:22px}
+.country-box strong{display:block;color:#087f78;font-size:16px}
+.country-box p{font-size:13px;color:#5b747d;margin-top:4px}
+.grid-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.small-card{border:1px solid #e5edef;padding:18px;border-radius:10px}
+.small-card .emoji{font-size:27px}
+.small-card h3{font-size:15px;color:#0b5962;margin:8px 0 5px}
+.small-card p{font-size:13px;color:#72818a}
+.feed-post{border-top:1px solid #edf1f2;padding:17px 0}
+.feed-post:first-of-type{border-top:0}
+.post-head{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.post-avatar{width:38px;height:38px;background:#e6f4ef;border-radius:50%;display:grid;place-items:center;font-size:18px}
+.post-head strong{font-size:14px;color:#193b4d;display:block}
+.post-head small{font-size:11px;color:#89969d}
+.feed-post p{font-size:14px;color:#526873}
+.post-label{font-size:11px;background:#edf7f5;color:#087f78;padding:4px 8px;border-radius:20px;display:inline-block;margin-top:10px}
+.member{display:flex;gap:12px;align-items:center;margin:16px 0}
+.member-icon{width:40px;height:40px;border-radius:50%;background:#e7f3f7;display:grid;place-items:center;font-size:19px}
+.member strong{display:block;font-size:13px}
+.member small{color:#788a91;font-size:11px}
+.event{padding:13px 0;border-top:1px solid #edf1f2}
+.event:first-of-type{border-top:0}
+.event strong{display:block;font-size:13px;color:#0b5962}
+.event p{font-size:12px;color:#71818a;margin-top:4px}
+.action-link{display:inline-block;margin-top:14px;color:#087f78;font-size:13px;font-weight:bold}
+.notice{background:#fff8e9;border:1px solid #f2e4c7;color:#765b2a;border-radius:9px;padding:15px;font-size:12px;margin-top:15px}
+footer{background:#061e30;color:#c1d0d7;text-align:center;padding:25px;font-size:13px;margin-top:30px}
+footer strong{color:white}
+@media(max-width:950px){
+.layout{grid-template-columns:220px minmax(0,1fr)}
+.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:15px}
+}
+@media(max-width:650px){
+header{padding:15px 5%}
+.logo{font-size:20px}
+.top-links{gap:13px;font-size:12px}
+.layout{display:block;margin:20px auto;padding:0 13px}
+.left,.right,.main{margin-bottom:20px}
+.grid-cards{grid-template-columns:1fr}
+.welcome{padding:23px}
+.welcome h2{font-size:24px}
+.main-title h1{font-size:25px}
+.right{display:block}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🌍 WORLD <span>MATES</span></div>
+<nav class="top-links">
+<a href="index.html">Home</a>
+<a href="register.html">Register</a>
+<a href="login.html">Login</a>
+</nav>
+</header>
+
+<div class="preview">
+DEMONSTRATION DASHBOARD — Real member accounts and community activity are not active yet.
+</div>
+
+<div class="layout">
+
+<!-- LEFT SIDEBAR -->
+<aside class="left">
+
+<div class="panel profile">
+<div class="avatar">👤</div>
+<h2>Welcome, Member</h2>
+<p>Your WORLD MATES profile preview</p>
+<span class="status">DEMO PROFILE</span>
+
+<ul class="menu">
+<li><a class="active" href="#overview">🏠 Dashboard</a></li>
+<li><a href="#community">🌍 My Community</a></li>
+<li><a href="#feed">📰 Community Feed</a></li>
+<li><a href="#members">👥 Discover Members</a></li>
+<li><a href="#events">📅 Events</a></li>
+<li><a href="#welcome">🤝 Welcome Network</a></li>
+<li><a href="index.html">↩ Main Website</a></li>
+</ul>
+</div>
+
+<div class="panel">
+<h3 class="section-title">Your membership</h3>
+<p style="font-size:13px;color:#71818a">
+Membership registration and citizenship verification are still being developed.
+</p>
+<a href="register.html" class="action-link">View registration page →</a>
+</div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main" id="overview">
+
+<div class="main-title">
+<h1>Member Dashboard</h1>
+<p>Your connection to people from your home country around the world.</p>
+</div>
+
+<div class="welcome">
+<div class="eyebrow">Welcome to your global community</div>
+<h2>One world. Your people. Wherever you go.</h2>
+<p>Discover fellow citizens, exchange experiences, build friendships and feel connected wherever life takes you.</p>
+<a href="#community">Explore your community →</a>
+</div>
+
+<div class="panel" id="community">
+<h2 class="section-title">🌍 My Community</h2>
+<div class="country-box">
+<strong>Your Nationality Community</strong>
+<p>Your home-country community in your chosen destination will appear here after registration and verification.</p>
+</div>
+<div class="grid-cards">
+<div class="small-card">
+<div class="emoji">👥</div>
+<h3>Find Fellow Citizens</h3>
+<p>Discover verified citizens from your nationality in your destination country.</p>
+</div>
+<div class="small-card">
+<div class="emoji">💬</div>
+<h3>Share Experiences</h3>
+<p>Exchange ideas, useful advice, stories and information.</p>
+</div>
+<div class="small-card">
+<div class="emoji">🤝</div>
+<h3>Make Connections</h3>
+<p>Build friendships with fellow citizens living or travelling abroad.</p>
+</div>
+<div class="small-card">
+<div class="emoji">📅</div>
+<h3>Meet Your Community</h3>
+<p>Find local gatherings and community activities when available.</p>
+</div>
+</div>
+</div>
+
+<div class="panel" id="feed">
+<h2 class="section-title">📰 Community Feed Preview</h2>
+
+<div class="feed-post">
+<div class="post-head">
+<div class="post-avatar">🌍</div>
+<div>
+<strong>Community Welcome</strong>
+<small>WORLD MATES demonstration</small>
+</div>
+</div>
+<p>Welcome to WORLD MATES! This is where community updates, questions, personal experiences and useful information will eventually be shared.</p>
+<span class="post-label">Sample content</span>
+</div>
+
+<div class="feed-post">
+<div class="post-head">
+<div class="post-avatar">✈️</div>
+<div>
+<strong>Newcomer Connections</strong>
+<small>WORLD MATES demonstration</small>
+</div>
+</div>
+<p>Arriving in a new country can be challenging. Our goal is to make it easier to meet fellow citizens who can help you feel welcome.</p>
+<span class="post-label">Sample content</span>
+</div>
+
+</div>
+
+<div class="panel" id="welcome">
+<h2 class="section-title">🤝 Newcomer Welcome Network</h2>
+<p style="font-size:14px;color:#60747d">
+Our planned welcome network will allow newcomers to request voluntary support from verified compatriots who already know the destination country.
+</p>
+<a href="register.html" class="action-link">Learn about joining →</a>
+</div>
+
+</main>
+
+<!-- RIGHT SIDEBAR -->
+<aside class="right">
+
+<div class="panel" id="members">
+<h2 class="section-title">👥 Discover Members</h2>
+
+<div class="member">
+<div class="member-icon">👤</div>
+<div>
+<strong>Member profiles</strong>
+<small>Discover verified citizens</small>
+</div>
+</div>
+
+<div class="member">
+<div class="member-icon">🌍</div>
+<div>
+<strong>Nationality communities</strong>
+<small>Meet people in your destination</small>
+</div>
+</div>
+
+<div class="member">
+<div class="member-icon">🤝</div>
+<div>
+<strong>New connections</strong>
+<small>Build genuine friendships</small>
+</div>
+</div>
+
+<p style="font-size:11px;color:#88969c;margin-top:12px">These are feature previews, not real member listings.</p>
+</div>
+
+<div class="panel" id="events">
+<h2 class="section-title">📅 Community Events</h2>
+
+<div class="event">
+<strong>Community Meetups</strong>
+<p>Meet fellow citizens in your destination city.</p>
+</div>
+
+<div class="event">
+<strong>Cultural Gatherings</strong>
+<p>Share traditions and celebrate together.</p>
+</div>
+
+<div class="event">
+<strong>Welcome Activities</strong>
+<p>Help newcomers become familiar with their new environment.</p>
+</div>
+
+<p style="font-size:11px;color:#88969c;margin-top:12px">Event examples only. No events are currently scheduled.</p>
+</div>
+
+<div class="notice">
+<strong>🔒 Your privacy matters</strong>
+<p style="margin-top:6px">Secure accounts, private messaging and citizenship checks must be implemented before real members can use this dashboard.</p>
+</div>
+
+</aside>
+</div>
+
+<footer>
+<strong>🌍 WORLD MATES</strong>
+<p>One world. Your people. Wherever you go.</p>
+<p>© 2026 WORLD MATES. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
