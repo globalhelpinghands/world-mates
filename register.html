@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join WORLD MATES | Registration</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#eef5f5;color:#173344;line-height:1.6}
+header{background:#092d43;color:white;padding:20px 7%;font-size:23px;font-weight:bold}
+header span{color:#48d2b5}
+.container{max-width:650px;margin:45px auto;padding:0 18px}
+.form-card{background:white;padding:35px;border-radius:14px;box-shadow:0 8px 30px #092d4312}
+h1{color:#092f46;font-size:30px;margin-bottom:8px}
+.intro{color:#657783;margin-bottom:25px}
+label{display:block;font-weight:bold;margin:17px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #d4e0e4;border-radius:7px;font-size:15px;background:white}
+input:focus,select:focus{outline:2px solid #48cbb2;border-color:#48cbb2}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:normal;margin-top:20px}
+.check input{width:auto;margin-top:5px}
+button{width:100%;background:#087f78;color:white;border:0;border-radius:7px;padding:15px;font-size:16px;font-weight:bold;margin-top:25px;cursor:pointer}
+button:hover{background:#075f5a}
+.note{background:#eef8f5;padding:15px;border-radius:8px;font-size:13px;color:#45645e;margin-top:20px}
+#message{display:none;margin-top:20px;padding:15px;border-radius:8px;background:#eaf8f4;color:#075b52}
+.back{display:inline-block;margin-top:22px;color:#087f78;text-decoration:none;font-weight:bold}
+footer{text-align:center;color:#71818a;padding:25px;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>🌍 WORLD <span>MATES</span></header>
+
+<div class="container">
+<div class="form-card">
+<h1>Create your WORLD MATES profile</h1>
+<p class="intro">Start your journey towards meeting fellow citizens wherever you live or travel.</p>
+
+<form id="registrationForm">
+
+<label for="fullname">Full name</label>
+<input id="fullname" name="fullname" type="text" placeholder="Enter your full name" required>
+
+<label for="email">Email address</label>
+<input id="email" name="email" type="email" placeholder="Enter your email address" required>
+
+<label for="nationality">Your citizenship / nationality</label>
+<input id="nationality" name="nationality" type="text" placeholder="Example: British, Kenyan, German" required>
+
+<label for="destination">Country where you live or are visiting</label>
+<input id="destination" name="destination" type="text" placeholder="Example: Kenya, Germany, Canada" required>
+
+<label for="status">Your situation in that country</label>
+<select id="status" name="status" required>
+<option value="">Choose one</option>
+<option value="Resident">I live here</option>
+<option value="Visitor">I am visiting</option>
+<option value="Other">Other</option>
+</select>
+
+<label class="check">
+<input type="checkbox" required>
+<span>I confirm that I am a citizen of the nationality I have entered and that the information I have provided is accurate.</span>
+</label>
+
+<label class="check">
+<input type="checkbox" required>
+<span>I understand that WORLD MATES membership will require identity and citizenship verification before access to private communities is granted.</span>
+</label>
+
+<button type="submit">Continue Registration</button>
+</form>
+
+<div id="message"></div>
+
+<div class="note">
+<strong>Privacy and security:</strong> This is an early registration demonstration. Do not submit passport numbers, identity documents or sensitive personal information here. Secure verification will be added before real registration opens.
+</div>
+
+<a class="back" href="index.html">← Back to WORLD MATES</a>
+</div>
+</div>
+
+<footer>© 2026 WORLD MATES. One world. Your people. Wherever you go.</footer>
+
+<script>
+document.getElementById("registrationForm").addEventListener("submit",function(event){
+event.preventDefault();
+document.getElementById("message").style.display="block";
+document.getElementById("message").textContent="Thank you for your interest in WORLD MATES. This is a demonstration only. Your details have not been sent or saved. Real registration will open when the secure membership system is ready.";
+});
+</script>
+
+</body>
+</html>
