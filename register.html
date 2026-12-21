@@ -5,24 +5,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Join WORLD MATES | Registration</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#eef5f5;color:#173344;line-height:1.6}
 header{background:#092d43;color:white;padding:20px 7%;font-size:23px;font-weight:bold}
 header span{color:#48d2b5}
-.container{max-width:650px;margin:45px auto;padding:0 18px}
-.form-card{background:white;padding:35px;border-radius:14px;box-shadow:0 8px 30px #092d4312}
+.container{max-width:650px;margin:40px auto;padding:0 18px}
+.card{background:white;padding:35px;border-radius:14px;box-shadow:0 8px 30px #092d4312}
 h1{color:#092f46;font-size:30px;margin-bottom:8px}
 .intro{color:#657783;margin-bottom:25px}
-label{display:block;font-weight:bold;margin:17px 0 7px}
+label{display:block;font-weight:bold;margin:16px 0 7px}
 input,select{width:100%;padding:13px;border:1px solid #d4e0e4;border-radius:7px;font-size:15px;background:white}
 input:focus,select:focus{outline:2px solid #48cbb2;border-color:#48cbb2}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:normal;margin-top:20px}
-.check input{width:auto;margin-top:5px}
-button{width:100%;background:#087f78;color:white;border:0;border-radius:7px;padding:15px;font-size:16px;font-weight:bold;margin-top:25px;cursor:pointer}
-button:hover{background:#075f5a}
+button{width:100%;background:#087f78;color:white;border:0;border-radius:7px;padding:15px;font-size:16px;font-weight:bold;margin-top:24px;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
 .note{background:#eef8f5;padding:15px;border-radius:8px;font-size:13px;color:#45645e;margin-top:20px}
-#message{display:none;margin-top:20px;padding:15px;border-radius:8px;background:#eaf8f4;color:#075b52}
+#message{display:none;margin-top:20px;padding:15px;border-radius:8px;font-size:14px;overflow-wrap:anywhere}
+.success{background:#eaf8f4;color:#075b52}
+.error{background:#fff0ef;color:#a12b25}
 .back{display:inline-block;margin-top:22px;color:#087f78;text-decoration:none;font-weight:bold}
 footer{text-align:center;color:#71818a;padding:25px;font-size:13px}
 </style>
@@ -32,62 +33,139 @@ footer{text-align:center;color:#71818a;padding:25px;font-size:13px}
 <header>🌍 WORLD <span>MATES</span></header>
 
 <div class="container">
-<div class="form-card">
-<h1>Create your WORLD MATES profile</h1>
-<p class="intro">Start your journey towards meeting fellow citizens wherever you live or travel.</p>
+<div class="card">
+
+<h1>Create Your Account</h1>
+<p class="intro">Join citizens from your home country around the world.</p>
 
 <form id="registrationForm">
 
-<label for="fullname">Full name</label>
-<input id="fullname" name="fullname" type="text" placeholder="Enter your full name" required>
+<label for="fullname">Full Name</label>
+<input id="fullname" type="text" autocomplete="name" required>
 
-<label for="email">Email address</label>
-<input id="email" name="email" type="email" placeholder="Enter your email address" required>
+<label for="email">Email Address</label>
+<input id="email" type="email" autocomplete="email" required>
 
-<label for="nationality">Your citizenship / nationality</label>
-<input id="nationality" name="nationality" type="text" placeholder="Example: British, Kenyan, German" required>
+<label for="nationality">Your Citizenship</label>
+<input id="nationality" type="text" placeholder="Example: Kenyan" required>
 
-<label for="destination">Country where you live or are visiting</label>
-<input id="destination" name="destination" type="text" placeholder="Example: Kenya, Germany, Canada" required>
+<label for="destination">Country Where You Live or Are Visiting</label>
+<input id="destination" type="text" placeholder="Example: United Kingdom" required>
 
-<label for="status">Your situation in that country</label>
-<select id="status" name="status" required>
-<option value="">Choose one</option>
+<label for="status">Your Situation</label>
+<select id="status" required>
+<option value="">Select your situation</option>
 <option value="Resident">I live here</option>
 <option value="Visitor">I am visiting</option>
-<option value="Other">Other</option>
 </select>
 
-<label class="check">
-<input type="checkbox" required>
-<span>I confirm that I am a citizen of the nationality I have entered and that the information I have provided is accurate.</span>
+<label for="password">Create Password</label>
+<input id="password" type="password" minlength="8" autocomplete="new-password" required>
+
+<label for="confirmPassword">Confirm Password</label>
+<input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required>
+
+<label style="display:flex;gap:10px;align-items:flex-start;font-weight:normal">
+<input type="checkbox" id="citizenship" style="width:auto;margin-top:5px" required>
+<span>I confirm that I am a citizen of the nationality stated above and that my information is accurate.</span>
 </label>
 
-<label class="check">
-<input type="checkbox" required>
-<span>I understand that WORLD MATES membership will require identity and citizenship verification before access to private communities is granted.</span>
+<label style="display:flex;gap:10px;align-items:flex-start;font-weight:normal">
+<input type="checkbox" id="privacy" style="width:auto;margin-top:5px" required>
+<span>I agree to the registration process and understand that citizenship verification will be required before accessing private communities.</span>
 </label>
 
-<button type="submit">Continue Registration</button>
+<button type="submit" id="submitButton">CREATE MY ACCOUNT</button>
+
 </form>
 
-<div id="message"></div>
+<div id="message" role="status" aria-live="polite"></div>
 
 <div class="note">
-<strong>Privacy and security:</strong> This is an early registration demonstration. Do not submit passport numbers, identity documents or sensitive personal information here. Secure verification will be added before real registration opens.
+<strong>Privacy and security:</strong>
+Your password is handled by Supabase authentication. Your profile information is stored in the WORLD MATES database. Citizenship is not automatically verified by registration. Never upload identity documents through this page.
 </div>
 
 <a class="back" href="index.html">← Back to WORLD MATES</a>
+
 </div>
 </div>
 
-<footer>© 2026 WORLD MATES. One world. Your people. Wherever you go.</footer>
+<footer>© 2026 WORLD MATES. All rights reserved.</footer>
 
 <script>
-document.getElementById("registrationForm").addEventListener("submit",function(event){
-event.preventDefault();
-document.getElementById("message").style.display="block";
-document.getElementById("message").textContent="Thank you for your interest in WORLD MATES. This is a demonstration only. Your details have not been sent or saved. Real registration will open when the secure membership system is ready.";
+const SUPABASE_URL = "https://bygcbsookfbvabvqxzve.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_xXbXLQTz31PqEjXQz-P1pQ_i-2-RYSZ";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const form = document.getElementById("registrationForm");
+const message = document.getElementById("message");
+const button = document.getElementById("submitButton");
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const fullName = document.getElementById("fullname").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const nationality = document.getElementById("nationality").value.trim();
+  const destination = document.getElementById("destination").value.trim();
+  const stayType = document.getElementById("status").value;
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+
+  message.style.display = "block";
+  message.className = "error";
+
+  if (password !== confirmPassword) {
+    message.textContent = "Your passwords do not match.";
+    return;
+  }
+
+  if (password.length < 8) {
+    message.textContent = "Your password must contain at least 8 characters.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "CREATING ACCOUNT...";
+  message.textContent = "Please wait while your account is created.";
+
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        data: {
+          full_name: fullName,
+          nationality: nationality,
+          destination_country: destination,
+          stay_type: stayType
+        },
+        emailRedirectTo: "https://globalhelpinghands.github.io/world-mates/login.html"
+      }
+    });
+
+    if (error) throw error;
+
+    message.className = "success";
+    message.textContent =
+      "Registration successful! Please check your email and click the confirmation link before signing in. Your member profile has been created.";
+
+    form.reset();
+
+  } catch (error) {
+    message.className = "error";
+    message.textContent = "Registration error: " + error.message;
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "CREATE MY ACCOUNT";
+  }
 });
 </script>
 
