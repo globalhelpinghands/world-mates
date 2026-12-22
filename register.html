@@ -3,354 +3,235 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Join WORLD MATES | Registration</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORLD MATES | Join</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#eef5f5;color:#173344;line-height:1.6}
-header{background:#092d43;color:white;padding:20px 7%;font-size:23px;font-weight:bold}
-header span{color:#48d2b5}
-.container{max-width:650px;margin:40px auto;padding:0 18px}
-.card{background:white;padding:35px;border-radius:14px;box-shadow:0 8px 30px #092d4312}
-h1{color:#092f46;font-size:30px;margin-bottom:8px}
-.intro{color:#657783;margin-bottom:25px}
-label{display:block;font-weight:bold;margin:16px 0 7px}
-input,select{width:100%;padding:13px;border:1px solid #d4e0e4;border-radius:7px;font-size:15px;background:white}
-input[type="checkbox"]{width:auto}
-button{width:100%;background:#087f78;color:white;border:0;border-radius:7px;padding:15px;font-size:16px;font-weight:bold;margin-top:24px;cursor:pointer}
-button:disabled{opacity:.6;cursor:not-allowed}
-#message{display:none;margin-top:20px;padding:15px;border-radius:8px;font-size:14px;overflow-wrap:anywhere}
-.success{background:#eaf8f4;color:#075b52}
-.error{background:#fff0ef;color:#a12b25}
-.back{display:inline-block;margin-top:22px;color:#087f78;text-decoration:none;font-weight:bold}
-footer{text-align:center;color:#71818a;padding:25px;font-size:13px}
-.upload-section{display:none}
-.small{font-size:13px;color:#657783;margin-top:8px}
-.note{background:#eef8f5;padding:15px;border-radius:8px;font-size:13px;color:#45645e;margin-top:20px}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:normal}
-.check input{width:auto;margin-top:6px}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f6f3;font-family:Arial,sans-serif;color:#173d30}
+header{background:#064e3b;color:white;padding:25px;text-align:center}
+main{max-width:650px;margin:30px auto;padding:20px}
+.card{background:white;padding:25px;border-radius:14px;box-shadow:0 3px 15px #0001}
+h2{color:#064e3b}
+label{display:block;margin-top:14px;font-weight:bold}
+input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #ccd9d1;border-radius:7px}
+button{width:100%;padding:14px;background:#087f5b;color:white;border:0;border-radius:7px;margin-top:18px;font-weight:bold;cursor:pointer}
+.notice{font-size:13px;color:#52665c;line-height:1.5}
+#message{white-space:pre-wrap;margin-top:15px;padding:12px;border-radius:7px}
+.hidden{display:none}
 </style>
 </head>
 <body>
-
-<header>🌍 WORLD <span>MATES</span></header>
-
-<div class="container">
+<header>
+<h1>WORLD MATES</h1>
+<p>Connect with citizens from your own country around the world.</p>
+</header>
+<main>
 <div class="card">
+<h2>Create your account</h2>
+<form id="registerForm">
+<label>Full name</label>
+<input id="fullName" required>
 
-<div id="accountSection">
-<h1>Create Your Account</h1>
-<p class="intro">Join citizens from your home country around the world.</p>
-
-<form id="registrationForm">
-<label for="fullname">Full Name</label>
-<input id="fullname" type="text" required>
-
-<label for="email">Email Address</label>
+<label>Email address</label>
 <input id="email" type="email" required>
 
-<label for="nationality">Your Citizenship</label>
-<input id="nationality" type="text" placeholder="Example: Kenyan" required>
-
-<label for="destination">Country Where You Live or Are Visiting</label>
-<input id="destination" type="text" placeholder="Example: United Kingdom" required>
-
-<label for="status">Your Situation</label>
-<select id="status" required>
-<option value="">Select your situation</option>
-<option value="Resident">I live here</option>
-<option value="Visitor">I am visiting</option>
+<label>Your citizenship</label>
+<select id="nationality" required>
+<option value="">Select citizenship</option>
+<option>Kenyan</option><option>British</option>
+<option>American</option><option>Canadian</option>
+<option>Australian</option><option>Indian</option>
+<option>Nigerian</option><option>Ugandan</option>
+<option>Tanzanian</option><option>South African</option>
+<option>Other</option>
 </select>
 
-<label for="password">Create Password</label>
+<label>Country where you are living or travelling</label>
+<input id="destination" required>
+
+<label>Your situation</label>
+<select id="stayType" required>
+<option value="">Choose</option>
+<option>Resident</option>
+<option>Visitor</option>
+</select>
+
+<label>Password</label>
 <input id="password" type="password" minlength="8" required>
 
-<label for="confirmPassword">Confirm Password</label>
+<label>Confirm password</label>
 <input id="confirmPassword" type="password" minlength="8" required>
 
-<label class="check">
-<input type="checkbox" id="citizenship" required>
-<span>I confirm that I am a citizen of the nationality stated above.</span>
-</label>
+<p class="notice">
+By joining, you confirm that you are a citizen of the country selected.
+Citizenship verification is compulsory before access to private communities.
+</p>
 
-<label class="check">
-<input type="checkbox" id="privacy" required>
-<span>I understand that citizenship verification is required before accessing private communities.</span>
-</label>
+<label><input type="checkbox" id="agree" required style="width:auto">
+I agree to the membership and verification rules.</label>
 
-<button type="submit" id="submitButton">CREATE MY ACCOUNT</button>
+<button type="submit" id="registerButton">Create Account</button>
+</form>
+
+<div id="uploadSection" class="hidden">
+<hr>
+<h2>Citizenship verification</h2>
+<p>Sign in first, then submit an official passport or citizenship document.</p>
+<form id="uploadForm">
+<label>Select citizenship document (PDF, JPG or PNG; maximum 10 MB)</label>
+<input id="document" type="file" accept=".pdf,.jpg,.jpeg,.png" required>
+<button type="submit">Submit for verification</button>
 </form>
 </div>
 
-<div id="uploadSection" class="upload-section">
-<h1>Verify Your Citizenship</h1>
-<p class="intro">Upload an official document proving your citizenship. Your application will remain pending until an administrator reviews it.</p>
-
-<form id="documentForm">
-<label for="document">Citizenship Document</label>
-<input type="file" id="document" accept=".jpg,.jpeg,.png,.pdf" required>
-<p class="small">Accepted formats: PDF, JPG and PNG. Maximum size: 10 MB.</p>
-
-<label class="check">
-<input type="checkbox" id="documentConsent" required>
-<span>I consent to WORLD MATES securely storing and reviewing this document for citizenship verification.</span>
-</label>
-
-<button type="submit" id="uploadButton">SUBMIT CITIZENSHIP DOCUMENT</button>
-</form>
-
-<div class="note">
-<strong>Document privacy:</strong> Your document is stored in private Supabase storage and is not publicly accessible.
+<div id="message"></div>
+<p><a href="login.html">Already registered? Sign in</a></p>
 </div>
-</div>
-
-<div id="message" role="status" aria-live="polite"></div>
-<a class="back" href="index.html">← Back to WORLD MATES</a>
-
-</div>
-</div>
-
-<footer>© 2026 WORLD MATES. All rights reserved.</footer>
+</main>
 
 <script>
 const SUPABASE_URL = "https://bygcbsookfbvabvqxzve.supabase.co";
-const SUPABASE_KEY = sb_publishable_xXbXLQTz31PqEjXQz-P1pQ_i-2-RYSZ
+const SUPABASE_KEY = "sb_publishable_xXbXLQTz31PqEjXQz-P1pQ_i-2-RYSZ";
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-const accountSection = document.getElementById("accountSection");
-const uploadSection = document.getElementById("uploadSection");
 const message = document.getElementById("message");
-const registrationForm = document.getElementById("registrationForm");
-const documentForm = document.getElementById("documentForm");
-const submitButton = document.getElementById("submitButton");
-const uploadButton = document.getElementById("uploadButton");
 
-function showMessage(type, text) {
-  message.style.display = "block";
-  message.className = type;
+function show(text, error=false){
   message.textContent = text;
+  message.style.background = error ? "#fde8e7" : "#e6f4ef";
 }
 
-function showUpload() {
-  accountSection.style.display = "none";
-  uploadSection.style.display = "block";
+function errorDetails(e){
+  return [e.message,e.code,e.details,e.hint].filter(Boolean).join("\n");
 }
 
-function showAccount() {
-  accountSection.style.display = "block";
-  uploadSection.style.display = "none";
-}
-
-function errorDetails(error) {
-  return [
-    error.message || "Unknown error",
-    error.code ? "Code: " + error.code : "",
-    error.details ? "Details: " + error.details : "",
-    error.hint ? "Hint: " + error.hint : ""
-  ].filter(Boolean).join(" | ");
-}
-
-async function checkLogin() {
-  const {data, error} = await db.auth.getSession();
-
-  if (error) {
-    showMessage("error", "Session error: " + errorDetails(error));
-    return;
-  }
-
-  if (data.session) {
-    showUpload();
-  } else {
-    showAccount();
+async function checkSession(){
+  const {data,error} = await db.auth.getSession();
+  if(error){show(errorDetails(error),true);return;}
+  if(data.session){
+    document.getElementById("uploadSection").classList.remove("hidden");
+    show("You are signed in. You can submit citizenship proof.");
   }
 }
 
-checkLogin();
+document.getElementById("registerForm").addEventListener("submit",async e=>{
+  e.preventDefault();
 
-// ACCOUNT REGISTRATION
+  const fullName=document.getElementById("fullName").value.trim();
+  const email=document.getElementById("email").value.trim();
+  const nationality=document.getElementById("nationality").value;
+  const destination=document.getElementById("destination").value.trim();
+  const stayType=document.getElementById("stayType").value;
+  const password=document.getElementById("password").value;
+  const confirm=document.getElementById("confirmPassword").value;
 
-registrationForm.addEventListener("submit", async function(event) {
-  event.preventDefault();
+  if(password!==confirm){show("Passwords do not match.",true);return;}
 
-  const fullName = document.getElementById("fullname").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const nationality = document.getElementById("nationality").value.trim();
-  const destination = document.getElementById("destination").value.trim();
-  const stayType = document.getElementById("status").value;
-  const password = document.getElementById("password").value;
-  const confirmPassword = document.getElementById("confirmPassword").value;
+  const button=document.getElementById("registerButton");
+  button.disabled=true;
+  show("Creating your account...");
 
-  if (password !== confirmPassword) {
-    showMessage("error", "Your passwords do not match.");
-    return;
-  }
-
-  if (password.length < 8) {
-    showMessage("error", "Password must contain at least 8 characters.");
-    return;
-  }
-
-  submitButton.disabled = true;
-  submitButton.textContent = "CREATING ACCOUNT...";
-
-  try {
-    const {data, error} = await db.auth.signUp({
-      email,
-      password,
-      options: {
-        data: {
-          full_name: fullName,
+  try{
+    const {data,error}=await db.auth.signUp({
+      email,password,
+      options:{
+        emailRedirectTo:"https://globalhelpinghands.github.io/world-mates/login.html",
+        data:{
+          full_name:fullName,
           nationality,
-          destination_country: destination,
-          stay_type: stayType
-        },
-        emailRedirectTo:
-          "https://globalhelpinghands.github.io/world-mates/login.html"
+          destination_country:destination,
+          stay_type:stayType
+        }
       }
     });
 
-    if (error) throw error;
+    if(error) throw error;
 
-    if (data.session) {
-      showUpload();
-      showMessage("success", "Account created. You can now submit your citizenship document.");
-    } else {
-      showMessage("success", "Account created. Confirm your email, sign in, then return here to upload your citizenship document.");
-    }
-
-    registrationForm.reset();
-
-  } catch (error) {
-    showMessage("error", "Registration error: " + errorDetails(error));
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = "CREATE MY ACCOUNT";
+    show("Account created. Check your email for confirmation. Then sign in to submit your citizenship document.");
+  }catch(err){
+    show("Registration error: "+errorDetails(err),true);
+  }finally{
+    button.disabled=false;
   }
 });
 
-// CITIZENSHIP DOCUMENT UPLOAD
+document.getElementById("uploadForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const button=e.submitter;
+  button.disabled=true;
 
-documentForm.addEventListener("submit", async function(event) {
-  event.preventDefault();
+  try{
+    const {data:sessionData,error:sessionError}=await db.auth.getSession();
+    if(sessionError) throw sessionError;
+    const user=sessionData.session?.user;
+    if(!user) throw new Error("Please sign in before uploading.");
 
-  uploadButton.disabled = true;
-  uploadButton.textContent = "UPLOADING...";
-
-  let uploadedPath = null;
-
-  try {
-    const {data: sessionData, error: sessionError} =
-      await db.auth.getSession();
-
-    if (sessionError) throw sessionError;
-
-    const user = sessionData.session?.user;
-
-    if (!user) {
-      throw new Error("Please sign in before uploading.");
-    }
-
-    const file = document.getElementById("document").files[0];
-
-    if (!file) throw new Error("Please select a document.");
-
-    const allowedTypes = [
-      "application/pdf",
-      "image/jpeg",
-      "image/png"
-    ];
-
-    if (!allowedTypes.includes(file.type)) {
+    const file=document.getElementById("document").files[0];
+    if(!file) throw new Error("Choose a document.");
+    if(file.size>10*1024*1024) throw new Error("File must be 10 MB or smaller.");
+    if(!["application/pdf","image/jpeg","image/png"].includes(file.type))
       throw new Error("Only PDF, JPG and PNG files are accepted.");
-    }
 
-    if (file.size > 10 * 1024 * 1024) {
-      throw new Error("The file must not exceed 10 MB.");
-    }
+    show("Checking your member profile...");
 
-    // Read the member's existing profile.
-    const {data: profile, error: profileError} = await db
+    const {data:profile,error:profileError}=await db
       .from("profiles")
       .select("id,nationality")
-      .eq("id", user.id)
+      .eq("id",user.id)
       .maybeSingle();
 
-    if (profileError) {
-      throw new Error("Profile lookup failed: " + errorDetails(profileError));
-    }
+    if(profileError) throw new Error("Profile lookup failed: "+errorDetails(profileError));
+    if(!profile) throw new Error("No profile row is visible for this account. Contact the administrator.");
+    if(!profile.nationality) throw new Error("Your citizenship is missing from your profile.");
 
-    if (!profile) {
-      throw new Error("No profile row is visible for account " + user.id +
-        ". Please contact the administrator.");
-    }
-
-    if (!profile.nationality) {
-      throw new Error("Your profile has no nationality recorded.");
-    }
-
-    // Check for an existing verification request.
-    const {data: existing, error: existingError} = await db
+    const {data:existing,error:existingError}=await db
       .from("citizenship_verification_requests")
       .select("id,status")
-      .eq("user_id", user.id)
-      .limit(1);
+      .eq("user_id",user.id)
+      .maybeSingle();
 
-    if (existingError) {
-      throw new Error("Application lookup failed: " + errorDetails(existingError));
-    }
+    if(existingError) throw existingError;
+    if(existing) throw new Error("You already have a verification request. Current status: "+existing.status);
 
-    if (existing && existing.length > 0) {
-      throw new Error("A citizenship application already exists. Please wait for administrator review.");
-    }
+    const extension=file.name.split(".").pop().toLowerCase();
+    const path=user.id+"/"+crypto.randomUUID()+"."+extension;
 
-    const extension = file.name.split(".").pop().toLowerCase();
-    const filePath = user.id + "/" + crypto.randomUUID() + "." + extension;
+    show("Uploading your document...");
 
-    // Upload to the private storage bucket.
-    const {error: storageError} = await db.storage
+    const {error:uploadError}=await db.storage
       .from("citizenship-documents")
-      .upload(filePath, file, {
-        contentType: file.type,
-        upsert: false
-      });
+      .upload(path,file,{contentType:file.type,upsert:false});
 
-    if (storageError) {
-      throw new Error("Storage upload failed: " + errorDetails(storageError));
-    }
+    if(uploadError) throw new Error("Document upload failed: "+errorDetails(uploadError));
 
-    uploadedPath = filePath;
-
-    // Save the verification request.
-    const {error: requestError} = await db
+    const {error:insertError}=await db
       .from("citizenship_verification_requests")
       .insert({
-        user_id: user.id,
-        nationality: profile.nationality,
-        document_path: filePath,
-        verification_method: "manual"
+        user_id:user.id,
+        nationality:profile.nationality,
+        document_path:path,
+        verification_method:"manual"
       });
 
-    if (requestError) {
-      await db.storage.from("citizenship-documents").remove([uploadedPath]);
-      uploadedPath = null;
-      throw new Error("Application could not be saved: " + errorDetails(requestError));
+    if(insertError){
+      await db.storage.from("citizenship-documents").remove([path]);
+      throw new Error("Request submission failed: "+errorDetails(insertError));
     }
 
-    documentForm.reset();
-
-    showMessage("success",
-      "Your citizenship document was submitted successfully. Your application is pending administrator review.");
-
-  } catch (error) {
-    showMessage("error", "Upload error: " + error.message);
-  } finally {
-    uploadButton.disabled = false;
-    uploadButton.textContent = "SUBMIT CITIZENSHIP DOCUMENT";
+    show("Your document was submitted successfully. Your application is pending administrator review.");
+  }catch(err){
+    show("Upload error: "+errorDetails(err),true);
+  }finally{
+    button.disabled=false;
   }
 });
-</script>
 
+checkSession();
+</script>
 </body>
 </html>
